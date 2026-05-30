@@ -1,0 +1,72 @@
+<div class="kiosk-shell">
+  <div class="kiosk-screen" [class.state-granted]="feedbackState() === 'granted'" [class.state-denied]="feedbackState() === 'denied'">
+
+    <!-- Header -->
+    <header class="kiosk-header">
+      <div class="logo-mark">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">ACCESS<strong>POINT</strong></span>
+      </div>
+      <div class="status-pill" [class.status-active]="feedbackState() === 'idle' || feedbackState() === 'loading'">
+        <span class="status-dot"></span>
+        <span>{{ isLoading() ? 'VERIFYING...' : 'READY' }}</span>
+      </div>
+    </header>
+
+    <!-- Feedback Overlay -->
+    <div class="feedback-overlay" *ngIf="feedbackState() === 'granted' || feedbackState() === 'denied'">
+      <div class="feedback-icon">
+        <span *ngIf="feedbackState() === 'granted'">✓</span>
+        <span *ngIf="feedbackState() === 'denied'">✕</span>
+      </div>
+      <p class="feedback-title">
+        {{ feedbackState() === 'granted' ? 'ACCESS GRANTED' : 'ACCESS DENIED' }}
+      </p>
+      <p class="feedback-message">{{ feedbackMessage() }}</p>
+      <div class="feedback-timer">
+        <div class="timer-bar"></div>
+      </div>
+    </div>
+
+    <!-- Main Input Panel -->
+    <div class="input-panel" [class.panel-hidden]="feedbackState() === 'granted' || feedbackState() === 'denied'">
+      <p class="panel-instruction">Enter your member code</p>
+
+      <div class="code-display">
+        <span class="code-char" *ngFor="let char of accessCode().split('')">{{ char }}</span>
+        <span class="cursor" [class.cursor-blink]="!isLoading()">|</span>
+        <span class="code-placeholder" *ngIf="accessCode().length === 0">_ _ _ _ _ _ _ _ _</span>
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="keypad">
+        <button class="key" *ngFor="let key of ['1','2','3','4','5','6','7','8','9']"
+          (click)="onKeyPress(key)"
+          [disabled]="isLoading()">
+          {{ key }}
+        </button>
+        <button class="key key-clear" (click)="onKeyPress('CLEAR')" [disabled]="isLoading()">CLR</button>
+        <button class="key" (click)="onKeyPress('0')" [disabled]="isLoading()">0</button>
+        <button class="key key-back" (click)="onKeyPress('BACK')" [disabled]="isLoading()">⌫</button>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        class="btn-submit"
+        [disabled]="isButtonDisabled()"
+        [class.btn-loading]="isLoading()"
+        (click)="onSubmit()">
+        <span *ngIf="!isLoading()">CHECK IN</span>
+        <span *ngIf="isLoading()" class="spinner"></span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="kiosk-footer">
+      <span>Secure Access System</span>
+      <span class="footer-sep">·</span>
+      <span>Devel Group</span>
+    </footer>
+
+  </div>
+</div>

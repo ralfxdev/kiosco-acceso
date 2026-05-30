@@ -1,0 +1,313 @@
+/* ─────────────────────────────────────────────
+   KIOSK COMPONENT STYLES
+   ───────────────────────────────────────────── */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kiosk-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #0a0a0a;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.015) 2px,
+      rgba(255, 255, 255, 0.015) 4px
+    );
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  padding: 1rem;
+}
+
+.kiosk-screen {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #111213;
+  border: 1px solid #2a2d31;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px #1a1d20,
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.kiosk-screen.state-granted { border-color: #00c853; box-shadow: 0 0 40px rgba(0,200,83,0.15), 0 20px 60px rgba(0,0,0,0.8); }
+.kiosk-screen.state-denied  { border-color: #d32f2f; box-shadow: 0 0 40px rgba(211,47,47,0.15),  0 20px 60px rgba(0,0,0,0.8); }
+
+/* ─── Header ─── */
+.kiosk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid #1e2124;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+.logo-icon {
+  color: #e53935;
+  font-size: 1.2rem;
+}
+
+.logo-text { color: #9e9e9e; }
+.logo-text strong { color: #e0e0e0; }
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #616161;
+  background: #1a1d20;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+}
+
+.status-pill.status-active { color: #81c784; }
+.status-pill.status-active .status-dot { background: #66bb6a; box-shadow: 0 0 6px #66bb6a; }
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #424242;
+}
+
+/* ─── Feedback Overlay ─── */
+.feedback-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  min-height: 360px;
+  animation: overlayIn 0.25s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.feedback-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  border: 2px solid currentColor;
+}
+
+.state-granted .feedback-icon { color: #00c853; background: rgba(0,200,83,0.08); }
+.state-denied  .feedback-icon { color: #e53935; background: rgba(229,57,53,0.08); }
+
+.feedback-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+.state-granted .feedback-title { color: #00c853; }
+.state-denied  .feedback-title { color: #e53935; }
+
+.feedback-message {
+  font-size: 0.85rem;
+  color: #9e9e9e;
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+.feedback-timer {
+  width: 100%;
+  max-width: 200px;
+  height: 2px;
+  background: #1e2124;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  background: currentColor;
+  animation: timerDrain 3s linear forwards;
+}
+
+.state-granted .timer-bar { color: #00c853; }
+.state-denied  .timer-bar { color: #e53935; }
+
+@keyframes timerDrain {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* ─── Input Panel ─── */
+.input-panel {
+  padding: 1.5rem;
+  transition: opacity 0.2s;
+}
+
+.panel-hidden { display: none; }
+
+.panel-instruction {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #616161;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 1.25rem;
+}
+
+/* ─── Code Display ─── */
+.code-display {
+  background: #0d0f10;
+  border: 1px solid #2a2d31;
+  border-radius: 3px;
+  padding: 0.875rem 1rem;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.code-char {
+  font-size: 1.5rem;
+  color: #e0e0e0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.code-placeholder {
+  color: #2a2d31;
+  font-size: 1.2rem;
+  letter-spacing: 0.3em;
+  position: absolute;
+  left: 1rem;
+}
+
+.cursor {
+  font-size: 1.5rem;
+  color: #e53935;
+}
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ─── Keypad ─── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.key {
+  background: #1a1d20;
+  border: 1px solid #2a2d31;
+  border-radius: 3px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.1s, border-color 0.1s;
+  letter-spacing: 0.05em;
+}
+
+.key:hover:not(:disabled) {
+  background: #24282c;
+  border-color: #424242;
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.96);
+  background: #2a2d31;
+}
+
+.key:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.key-clear { color: #9e9e9e; font-size: 0.75rem; letter-spacing: 0.1em; }
+.key-back  { color: #9e9e9e; font-size: 1rem; }
+
+/* ─── Submit Button ─── */
+.btn-submit {
+  width: 100%;
+  background: #e53935;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+}
+
+.btn-submit:hover:not(:disabled) { background: #c62828; }
+.btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-submit.btn-loading { background: #b71c1c; }
+
+/* ─── Spinner ─── */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Footer ─── */
+.kiosk-footer {
+  padding: 0.875rem 1.5rem;
+  border-top: 1px solid #1e2124;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  color: #424242;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-sep { color: #2a2d31; }
